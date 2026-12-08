@@ -15,6 +15,7 @@ __pycache__/
 logs/
 screenshots/
 test-results/
+reports/
 
 # OS files
 .DS_Store
@@ -22,6 +23,8 @@ Thumbs.db
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
 # Allure
 allure-results/
