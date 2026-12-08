@@ -2,7 +2,10 @@ import time
 import requests
 
 from utils.logger import get_logger
-from config.api_settings import DUMMYJSON_BASE_URL
+from config.api_settings import (
+    DUMMYJSON_BASE_URL,
+    REQUEST_TIMEOUT,
+)
 
 from requests.exceptions import (
     ConnectionError,
@@ -24,7 +27,8 @@ class AuthClient:
 
         return self.session.post(
             f"{DUMMYJSON_BASE_URL}/auth/login",
-            json=payload
+            json=payload,
+            timeout=REQUEST_TIMEOUT
         )
 
     def get_current_user(self, token=None):
@@ -49,7 +53,7 @@ class AuthClient:
                 response = self.session.get(
                     url,
                     headers=headers,
-                    timeout=(5, 10)
+                    timeout=REQUEST_TIMEOUT
                 )
 
                 if response.status_code != 429:

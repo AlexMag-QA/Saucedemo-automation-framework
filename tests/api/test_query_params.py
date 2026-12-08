@@ -1,5 +1,10 @@
 import requests
 
+from config.api_settings import (
+    JSONPLACEHOLDER_BASE_URL,
+    REQUEST_TIMEOUT,
+)
+
 
 def test_get_posts_by_user():
     params = {
@@ -7,8 +12,9 @@ def test_get_posts_by_user():
     }
 
     response = requests.get(
-        "https://jsonplaceholder.typicode.com/posts",
-        params=params
+        f"{JSONPLACEHOLDER_BASE_URL}/posts",
+        params=params,
+        timeout=REQUEST_TIMEOUT
     )
 
     assert response.status_code == 200
@@ -16,10 +22,12 @@ def test_get_posts_by_user():
 
     data = response.json()
 
+    assert isinstance(data, list)
     assert len(data) > 0
 
     for post in data:
         assert post["userId"] == params["userId"]
+
 
 def test_get_post_by_user_and_id():
     params = {
@@ -28,15 +36,21 @@ def test_get_post_by_user_and_id():
     }
 
     response = requests.get(
-        "https://jsonplaceholder.typicode.com/posts",
-        params=params
+        f"{JSONPLACEHOLDER_BASE_URL}/posts",
+        params=params,
+        timeout=REQUEST_TIMEOUT
     )
 
-    print(response.url)
+    assert response.status_code == 200
+    assert "application/json" in response.headers["Content-Type"]
 
     data = response.json()
 
-    print(data)
+    assert isinstance(data, list)
+    assert len(data) == 1
+    assert data[0]["userId"] == params["userId"]
+    assert data[0]["id"] == params["id"]
+
 
 def test_get_posts_with_headers_and_params():
     headers = {
@@ -48,11 +62,20 @@ def test_get_posts_with_headers_and_params():
     }
 
     response = requests.get(
-        "https://jsonplaceholder.typicode.com/posts",
+        f"{JSONPLACEHOLDER_BASE_URL}/posts",
         headers=headers,
-        params=params
+        params=params,
+        timeout=REQUEST_TIMEOUT
     )
 
-    print(response.request.headers)
-    print(response.url)
-    print(response.status_code)
+    assert response.status_code == 200
+    assert "application/json" in response.headers["Content-Type"]
+    assert response.request.headers["Accept"] == headers["Accept"]
+
+    data = response.json()
+
+    assert isinstance(data, list)
+    assert len(data) > 0
+
+    for post in data:
+        assert post["userId"] == params["userId"]
