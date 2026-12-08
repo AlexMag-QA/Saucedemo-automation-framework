@@ -15,6 +15,7 @@ pipeline {
     options {
         skipDefaultCheckout(true)
         disableConcurrentBuilds()
+        timeout(time: 15, unit: 'MINUTES')
     }
 
     triggers {
@@ -31,23 +32,28 @@ pipeline {
 
     stages {
         stage('Prepare reports directory') {
-                steps {
-                    sh '''
-                        rm -rf reports allure-results allure-report
+            steps {
+                sh '''
+                    rm -rf reports allure-results allure-report
 
-                        mkdir -p \
-                          reports \
-                          allure-results/api \
-                          allure-results/ui \
-                          allure-results/db \
-                          allure-results/playwright
-                    '''
-                }
+                    mkdir -p \
+                      reports \
+                      allure-results/api \
+                      allure-results/ui \
+                      allure-results/db \
+                      allure-results/playwright
+                '''
             }
+        }
 
         stage('Checkout') {
+            options {
+                timeout(time: 5, unit: 'MINUTES')
+            }
             steps {
-                checkout scm
+                retry(3) {
+                    checkout scm
+                }
             }
         }
 
@@ -78,11 +84,13 @@ pipeline {
                       postgres:16
                 '''
 
-                sh '''
-                    until docker exec qa-postgres pg_isready -U postgres; do
-                        sleep 2
-                    done
-                '''
+                timeout(time: 1, unit: 'MINUTES') {
+                    sh '''
+                        until docker exec qa-postgres pg_isready -U postgres; do
+                            sleep 2
+                        done
+                    '''
+                }
 
                 sh '''
                     docker exec -i qa-postgres \
@@ -113,6 +121,9 @@ pipeline {
         }
 
         stage('Tests') {
+            options {
+                timeout(time: 5, unit: 'MINUTES')
+            }
             parallel {
                 stage('API Tests') {
                     steps {
