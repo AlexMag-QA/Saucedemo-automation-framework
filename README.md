@@ -1,310 +1,263 @@
 # QA Automation Framework
 
-Automation testing framework built with Python, Selenium WebDriver, pytest, Requests, Pydantic, PostgreSQL and Psycopg.
+[![Automated Tests](https://github.com/AlexMag-QA/Saucedemo-automation-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/AlexMag-QA/Saucedemo-automation-framework/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![pytest](https://img.shields.io/badge/pytest-9.1.1-blue)
+![Selenium](https://img.shields.io/badge/Selenium-4.45.0-green)
+![Playwright](https://img.shields.io/badge/Playwright-1.63.0-green)
+![Docker](https://img.shields.io/badge/Docker-enabled-blue)
+![Jenkins](https://img.shields.io/badge/Jenkins-CI-red)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
 
-The project demonstrates UI, REST API and Database test automation using a layered framework architecture, Page Object Model, API Client pattern, Repository pattern, pytest fixtures, schema validation and isolated database transactions.
+## Project Overview
+
+A Python-based QA automation portfolio project demonstrating
+UI, REST API and database testing with a layered framework
+architecture, containerized test execution and CI pipelines.
+
+The framework is designed to demonstrate practical QA
+automation engineering skills, including reusable test
+components, test data isolation, reporting, parallel CI
+execution and test reliability improvements.
+
+## Key Highlights
+
+- 50 collected test cases across four test suites.
+- 22 regression tests successfully executed in Jenkins.
+- Selenium and Playwright browser automation.
+- REST API testing with Requests and Pydantic.
+- PostgreSQL testing with transaction rollback.
+- Page Object Model, API Client and Repository patterns.
+- Docker-based browser test execution.
+- Jenkins and GitHub Actions pipelines.
+- Allure reports and JUnit XML results.
+- Centralized configuration and HTTP timeouts.
+- Failure screenshots and Playwright traces.
+- CI reliability improvements and dependency caching.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Language | Python |
+| Test Framework | pytest |
+| UI Automation | Selenium WebDriver, Playwright |
+| API Testing | Requests, Playwright APIRequestContext |
+| Schema Validation | Pydantic |
+| Database | PostgreSQL, Psycopg |
+| Configuration | python-dotenv, environment variables |
+| Containerization | Docker, Docker Compose |
+| CI | Jenkins, GitHub Actions |
+| Reporting | Allure, JUnit XML |
+| Version Control | Git, GitHub |
 
 ## Test Applications
 
-### UI Testing
+| Application | Testing Purpose |
+|---|---|
+| [SauceDemo](https://www.saucedemo.com/) | UI and end-to-end testing |
+| [JSONPlaceholder](https://jsonplaceholder.typicode.com/) | REST API and CRUD testing |
+| [DummyJSON](https://dummyjson.com/) | Authentication and protected API endpoints |
+| PostgreSQL | Database validation and transaction testing |
+| Local HTML resources | Browser interaction scenarios |
 
-SauceDemo is used for automated UI testing scenarios including authentication, product management, shopping cart functionality and the complete checkout flow.
+JSONPlaceholder simulates write operations rather than
+persisting changes to a real database.
 
-Application: https://www.saucedemo.com/
+## Test Coverage
 
-### API Testing
+| Test Suite | Collected Tests | Regression Tests |
+|---|---:|---:|
+| REST API | 27 | 8 |
+| Selenium UI | 12 | 5 |
+| Database | 6 | 6 |
+| Playwright | 5 | 3 |
+| **Total** | **50** | **22** |
 
-JSONPlaceholder is used for REST API testing, including CRUD operations, query parameters, negative scenarios and response schema validation.
+Counts are based on recorded pytest collection results.
 
-API: https://jsonplaceholder.typicode.com/
+The latest verified Jenkins regression run completed
+successfully with 22 passed tests.
 
-DummyJSON is used for authentication scenarios including login, Bearer token authentication and protected endpoints.
+### Selenium UI Testing
 
-API: https://dummyjson.com/
+- Successful and invalid authentication.
+- Product and shopping cart interactions.
+- Shopping cart state validation.
+- End-to-end checkout flow.
+- Alerts and iFrames.
+- Multiple browser windows and tabs.
+- Hover actions and dropdown interactions.
+- Chrome and Firefox support.
+- Explicit waits and headless execution.
+
+### REST API Testing
+
+- GET, POST, PUT, PATCH and DELETE requests.
+- Positive and negative API scenarios.
+- HTTP status code and response header validation.
+- Query parameter filtering.
+- Bearer token authentication.
+- Missing and invalid token scenarios.
+- Pydantic response schema validation.
+- Parameterized tests.
+- Centralized connection and read timeouts.
+- Selective retry logic for transient request failures.
 
 ### Database Testing
 
-PostgreSQL is used for database testing scenarios.
+- Existing and nonexistent user validation.
+- Parameterized SQL queries.
+- SELECT, INSERT and UPDATE operations.
+- Database result validation.
+- Repository-based database access.
+- Automatic transaction rollback.
+- Test data isolation.
 
-Database tests cover data validation, positive and negative scenarios, parametrized queries, data modification and transaction rollback.
+### Playwright Testing
 
-Test data modifications are automatically rolled back after tests to keep database tests isolated.
-
-## Tech Stack
-
-- Python
-- Selenium WebDriver
-- pytest
-- Requests
-- Pydantic
-- PostgreSQL
-- Psycopg
-- python-dotenv
-- REST API
-- Page Object Model
-- API Client pattern
-- Repository pattern
-
-## Features
-
-### UI Automation
-
-- Page Object Model architecture
-- Chrome and Firefox support
-- Headless mode
-- Environment selection
-- pytest fixtures
-- Test parametrization
-- Smoke, regression and negative markers
-- Explicit waits
-- Logging to console and files
-- Automatic screenshots on test failure
-- Alerts and iFrames
-- Multiple windows and tabs
-- ActionChains
-- Select dropdowns
-- Shopping cart interactions
-- End-to-end checkout flow
-
-### API Automation
-
-- GET, POST, PUT, PATCH and DELETE requests
-- API Client architecture
-- `requests.Session`
-- Centralized API configuration
-- Request headers and query parameters
-- JSON request and response validation
-- Bearer token authentication
-- Positive and negative API scenarios
-- pytest parametrization
-- Pydantic schema validation
-- Strict response type validation
-- CRUD testing
-
-### Database Automation
-
-- PostgreSQL database testing
-- Psycopg database connection
-- Parameterized SQL queries
-- Positive and negative database scenarios
-- pytest fixtures
-- pytest parametrization
-- Dictionary-based query results
-- INSERT and UPDATE testing
-- Automatic transaction rollback
-- Test data isolation
-- Repository pattern
-- Centralized database operations
-- Environment-based database configuration
-- Secrets excluded from Git
+- Successful and invalid login.
+- Page Object Model implementation.
+- REST API testing using APIRequestContext.
+- Network request interception.
+- API response mocking.
+- Chromium execution.
+- Screenshots and traces on failure in Jenkins.
 
 ## Project Structure
 
 ```text
 QA_Automation_Framework/
-├── api/
-│   ├── __init__.py
-│   └── posts_client.py
-│
-├── config/
-│   └── api_settings.py
-│
-├── database/
-│   ├── __init__.py
-│   └── users_repository.py
-│
-├── data/
-│
-├── locators/
-│
-├── models/
-│   ├── __init__.py
-│   └── post_model.py
-│
-├── pages/
-│
-├── tests/
-│   ├── api/
-│   │   ├── __init__.py
-│   │   ├── conftest.py
-│   │   ├── test_auth.py
-│   │   ├── test_negative_posts.py
-│   │   ├── test_posts.py
-│   │   └── test_query_params.py
-│   │
-│   ├── db/
-│   │   ├── __init__.py
-│   │   ├── conftest.py
-│   │   └── test_users_db.py
-│   │
-│   └── UI tests
-│
-├── utils/
-│
-├── logs/
-│
-├── screenshots/
-│
-├── .env.example
-├── .gitignore
-├── pytest.ini
-├── requirements.txt
-└── README.md
+|-- .github/
+|   `-- workflows/
+|       `-- tests.yml
+|-- api/
+|   |-- auth_client.py
+|   `-- posts_client.py
+|-- config/
+|   |-- api_settings.py
+|   `-- settings.py
+|-- data/
+|-- database/
+|   |-- init.sql
+|   `-- users_repository.py
+|-- locators/
+|-- models/
+|   `-- post_model.py
+|-- pages/
+|   |-- base_page.py
+|   |-- playwright/
+|   `-- Selenium page objects
+|-- tests/
+|   |-- api/
+|   |-- db/
+|   |-- playwright/
+|   |-- resources/
+|   |-- conftest.py
+|   `-- Selenium test modules
+|-- utils/
+|-- .dockerignore
+|-- .env.example
+|-- .gitignore
+|-- compose.yaml
+|-- Dockerfile
+|-- Dockerfile.playwright
+|-- Jenkinsfile
+|-- pytest.ini
+|-- requirements.txt
+`-- README.md
 ```
 
-## Architecture
+## Framework Architecture
 
-The framework separates test scenarios from technical implementation.
+The framework separates test scenarios, configuration,
+test data and technical implementation.
 
-### UI Layer
+### Selenium Layer
 
 ```text
 Tests
-  ↓
-Page Objects
-  ↓
+  |
+Page Objects + Locators
+  |
 BasePage
-  ↓
+  |
 Selenium WebDriver
-  ↓
+  |
 Web Application
 ```
 
-Common Selenium actions are implemented in `BasePage`.
+Page Objects encapsulate page-specific actions.
 
-Browser creation is isolated in `browser_factory.py`.
-
-pytest fixtures manage browser setup, teardown and test dependencies.
-
-Page Objects contain page-specific actions and hide Selenium implementation from tests.
+BasePage provides reusable browser operations, while
+the browser factory manages WebDriver creation.
 
 ### API Layer
 
 ```text
 Tests
-  ↓
-API Client
-  ↓
-requests.Session
-  ↓
+  |
+API Clients
+  |
+Requests / Session
+  |
 REST API
-  ↓
-Pydantic Models
-  ↓
-Assertions
 ```
 
-API endpoints are stored in configuration.
+API clients encapsulate reusable HTTP operations.
+Pydantic models provide response schema validation.
 
-`PostsClient` contains HTTP request logic and uses `requests.Session`.
-
-Pydantic models validate API response structure and data types.
-
-Tests contain test scenarios and assertions without duplicating HTTP implementation.
+Selected tests also use direct HTTP requests to
+validate specific API behavior.
 
 ### Database Layer
 
 ```text
 Tests
-  ↓
+  |
 UsersRepository
-  ↓
-Psycopg Cursor
-  ↓
+  |
+Psycopg
+  |
 PostgreSQL
 ```
 
-Database tests do not contain duplicated SQL implementation.
+The repository encapsulates reusable SQL operations.
 
-`UsersRepository` contains SQL operations related to users and provides reusable methods such as:
+Database fixtures manage connections, cursors,
+transaction rollback and resource cleanup.
 
-```python
-get_user_by_id()
-create_user()
-update_user_age()
-```
-
-pytest fixtures manage database connections and cursors.
-
-Database-changing tests are isolated using transaction rollback:
+### Playwright Layer
 
 ```text
-SETUP
-  ↓
-Database Connection
-  ↓
-Cursor
-  ↓
-Test
-  ↓
-ROLLBACK
-  ↓
-Connection Cleanup
+UI Tests --> Page Objects --> Playwright Browser
+API Tests --> APIRequestContext --> REST API
 ```
 
-This allows tests to create or modify database records without permanently changing test data.
+Playwright also provides network interception and
+response mocking for technical test scenarios.
 
-Database credentials are loaded from environment variables and are not stored in source code.
+## Getting Started
 
-## Test Coverage
+### Prerequisites
 
-### UI
+- Python 3.14 for the main local and CI environment.
+- Git.
+- Chrome or Firefox for local Selenium tests.
+- Playwright Chromium for local Playwright tests.
+- PostgreSQL 16 for database tests.
+- Docker and Docker Compose for containerized execution.
 
-The UI test suite covers:
+The Playwright Docker image provides its own
+Python and browser runtime.
 
-- Successful and invalid login
-- Product addition and removal from the shopping cart
-- Shopping cart state validation
-- End-to-end checkout
-- Browser alerts
-- iFrames
-- Multiple tabs
-- Hover actions
-- Dropdowns
-
-### API
-
-The API test suite covers:
-
-- Authentication
-- Bearer token usage
-- Missing and invalid tokens
-- CRUD operations
-- Query parameter filtering
-- Positive and negative scenarios
-- Parametrized API tests
-- Response headers
-- Pydantic schema validation
-- Strict data type validation
-
-### Database
-
-The database test suite covers:
-
-- Existing user validation
-- Nonexistent user validation
-- Parametrized database tests
-- SELECT queries
-- INSERT operations
-- UPDATE operations
-- Database result validation
-- Positive and negative database scenarios
-- Transaction rollback
-- Test data isolation
-- Repository-based database access
-
-## Installation
+### Installation
 
 Clone the repository:
 
 ```bash
-git clone <repository-url>
-```
-
-Move to the project directory:
-
-```bash
-cd QA_Automation_Framework
+git clone https://github.com/AlexMag-QA/Saucedemo-automation-framework.git
+cd Saucedemo-automation-framework
 ```
 
 Create a virtual environment:
@@ -313,25 +266,43 @@ Create a virtual environment:
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate it on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Activate it on Linux:
 
 ```bash
-.venv\Scripts\activate
+source .venv/bin/activate
 ```
 
 Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+```
+
+Install Playwright Chromium:
+
+```bash
+python -m playwright install chromium
+```
+
+On Linux, browser system dependencies may also
+be required:
+
+```bash
+python -m playwright install --with-deps chromium
 ```
 
 ## Database Configuration
 
-Database credentials are stored in environment variables.
+Create a local `.env` file using `.env.example`
+as a template.
 
-Create a local `.env` file in the project root using `.env.example` as a template:
-
-```text
+```dotenv
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=qa_training
@@ -339,145 +310,346 @@ DB_USER=postgres
 DB_PASSWORD=your_password
 ```
 
-The real `.env` file is excluded from Git.
+Replace the placeholder password with your local
+database password.
 
-Do not store real database passwords in `.env.example` or source code.
+PostgreSQL must be running before executing
+database tests.
 
-PostgreSQL must be available before running database tests.
+Initialize the test database using:
+
+```bash
+psql -h localhost -U postgres -d qa_training -f database/init.sql
+```
+
+The database must exist before running this command.
+
+Use a dedicated test database, not a production database.
+
+The local `.env` file is excluded from Git.
+
+Jenkins retrieves the database password through
+Jenkins Credentials.
 
 ## Running Tests
 
-Run the complete test suite:
+### Selenium UI Tests
 
 ```bash
-pytest -v
+pytest tests --ignore=tests/api --ignore=tests/db --ignore=tests/playwright --headless
 ```
 
-Run only UI tests:
-
-```bash
-pytest tests -v --ignore=tests/api --ignore=tests/db
-```
-
-Run only API tests:
-
-```bash
-pytest tests/api -v
-```
-
-Run only Database tests:
-
-```bash
-pytest tests/db -v
-```
-
-Run smoke tests:
-
-```bash
-pytest -m smoke
-```
-
-Run regression tests:
-
-```bash
-pytest -m regression
-```
-
-Run tests in headless mode:
-
-```bash
-pytest --headless
-```
-
-Run UI tests in Firefox:
-
-```bash
-pytest --browser=firefox
-```
-
-Run tests for the production environment:
-
-```bash
-pytest --env=prod
-```
-
-Options can be combined:
-
-```bash
-pytest -m smoke --browser=chrome --env=prod --headless
-```
-
-## CLI Options
+### Browser and Environment Options
 
 | Option | Description |
 |---|---|
-| `--env` | Select test environment |
-| `--browser` | Select Chrome or Firefox |
-| `--headless` | Run browser without visible UI |
+| `--selenium-browser` | Select Chrome or Firefox for Selenium |
+| `--headless` | Run Selenium in headless mode |
+| `--browser` | Select a Playwright browser |
+| `--headed` | Run Playwright with a visible browser |
+| `--env` | Select the configured test environment |
+
+Run local Selenium tests in Firefox:
+
+```bash
+pytest tests --ignore=tests/api --ignore=tests/db --ignore=tests/playwright --selenium-browser firefox --headless
+```
+
+Run Playwright tests with a visible Chromium browser:
+
+```bash
+pytest tests/playwright --browser chromium --headed
+```
+
+Local Selenium execution supports Chrome and Firefox.
+The Docker Compose Selenium service uses Chrome.
+Playwright CI execution uses Chromium.
+
+### REST API Tests
+
+```bash
+pytest tests/api
+```
+
+### Database Tests
+
+```bash
+pytest tests/db
+```
+
+### Playwright Tests
+
+```bash
+pytest tests/playwright --browser chromium
+```
+
+### Smoke Tests
+
+Run a specific smoke suite:
+
+```bash
+pytest tests/api -m smoke
+```
+
+### Regression Tests
+
+Run a specific regression suite:
+
+```bash
+pytest tests/api -m regression
+```
+
+### Negative Tests
+
+```bash
+pytest tests/api -m negative
+```
+
+### Technical Playwright Tests
+
+```bash
+pytest tests/playwright -m technical --browser chromium
+```
+
+### Test Collection
+
+```bash
+pytest --collect-only -q
+```
 
 ## Pytest Markers
 
-- `smoke` — critical application functionality
-- `regression` — regression test suite
-- `negative` — negative scenarios
+| Marker | Purpose |
+|---|---|
+| `smoke` | Critical application functionality |
+| `regression` | Selected regression scenarios |
+| `negative` | Negative test scenarios |
+| `technical` | Framework and Playwright capabilities |
 
-## Test Artifacts
+Markers can overlap. Not every test is assigned
+to the regression suite.
 
-Logs are generated in:
+Strict marker validation is enabled in `pytest.ini`.
 
-```text
-logs/
+## Docker Execution
+
+Docker Compose provides containerized Selenium
+and Playwright test execution.
+
+Run Selenium regression tests:
+
+```bash
+docker compose run --rm tests pytest tests -m regression --ignore=tests/api --ignore=tests/db --ignore=tests/playwright --headless
 ```
 
-Screenshots for failed UI tests are generated in:
+Build the Playwright image:
 
-```text
-screenshots/
+```bash
+docker compose build playwright
 ```
 
-Generated test artifacts are excluded from Git.
+Run Playwright regression tests:
 
-## Dependencies
-
-Main project dependencies:
-
-```text
-selenium==4.45.0
-pytest==9.1.1
-requests==2.34.2
-pydantic==2.13.4
-psycopg==3.3.4
-psycopg-binary==3.3.4
-python-dotenv==1.2.3
+```bash
+docker compose run --rm playwright pytest tests/playwright -m regression --browser chromium
 ```
 
-## Current Status
+Clean up Docker Compose resources:
 
-The framework currently contains automated:
-
-- UI tests
-- REST API tests
-- Database tests
-
-The project uses three automation layers:
-
-```text
-UI
-Tests → Page Objects → Selenium
-
-API
-Tests → API Client → Requests
-
-Database
-Tests → Repository → Psycopg → PostgreSQL
+```bash
+docker compose down
 ```
 
-Latest full regression run:
+The dedicated Playwright Dockerfile installs Python
+dependencies during image construction.
+
+Docker layer caching avoids reinstalling unchanged
+dependencies on subsequent builds.
+
+## Continuous Integration
+
+### Jenkins
+
+The Jenkins pipeline includes:
+
+1. Report directory preparation.
+2. Source code checkout with retry logic.
+3. Virtual environment and dependency installation.
+4. PostgreSQL container initialization.
+5. Smoke or regression suite selection.
+6. Parallel execution of API, Selenium, database
+   and Playwright test suites.
+7. JUnit and Allure report generation.
+8. Artifact archiving.
+9. Container and network cleanup.
 
 ```text
-45 passed
+Checkout
+   |
+Environment Setup
+   |
+Database Initialization
+   |
+Test Suite Selection
+   |
+   +-- API Tests --------+
+   +-- Selenium Tests ---+
+   +-- Database Tests ---+
+   +-- Playwright Tests -+
+                         |
+                    Test Reports
+                         |
+                       Cleanup
 ```
 
-Current framework capabilities include UI automation, API testing, schema validation, database testing, transaction isolation, logging, screenshots and multi-browser execution.
+Jenkins supports manual smoke and regression
+execution and scheduled nightly regression runs.
 
-The project is continuously extended as new automation testing technologies and framework components are added.
+### GitHub Actions
+
+The workflow defines four independent jobs:
+
+- API tests.
+- Selenium UI tests.
+- Database tests.
+- Playwright tests.
+
+| Trigger | Test Suite |
+|---|---|
+| Push to main | Smoke |
+| Pull request to main | Smoke |
+| Scheduled run at 02:00 UTC | Regression |
+| Manual workflow dispatch | Regression |
+
+PostgreSQL is provided as a service container.
+
+JUnit XML results are uploaded as workflow artifacts.
+Selenium failure screenshots and logs are uploaded
+when the UI job fails.
+
+Workflow configuration is available in
+`.github/workflows/tests.yml`.
+
+## Test Reporting
+
+### JUnit XML
+
+Example API test execution with XML reporting:
+
+```bash
+pytest tests/api -m regression --junitxml=reports/api-results.xml
+```
+
+### Allure
+
+Generate Allure test results:
+
+```bash
+pytest tests/api -m regression --alluredir=allure-results/api
+```
+
+Open the results using an installed Allure CLI:
+
+```bash
+allure serve allure-results/api
+```
+
+Jenkins combines Allure results from all four
+test suites into a single report.
+
+### Playwright Failure Artifacts
+
+```bash
+pytest tests/playwright --browser chromium --screenshot only-on-failure --tracing retain-on-failure --output reports/playwright-artifacts
+```
+
+Open a recorded Playwright trace:
+
+```bash
+python -m playwright show-trace path/to/trace.zip
+```
+
+Generated reports, logs, screenshots and local
+environment files are excluded from Git.
+
+## Engineering Highlights
+
+### CI Performance Optimization
+
+Playwright dependencies were moved from runtime
+installation to a dedicated Docker image.
+
+This enables Docker layer caching and reduces
+repeated dependency installation.
+
+Recorded Jenkins benchmark:
+
+| Metric | Before | After | Reduction |
+|---|---:|---:|---:|
+| Total pipeline duration | 116 s | 39 s | 66.4% |
+| Parallel test stage | 89 s | 22 s | 75.3% |
+
+These measurements represent two observed builds,
+not guaranteed execution times.
+
+Actual performance depends on network conditions,
+external services and runner resources.
+
+### Pipeline Reliability
+
+- Source checkout retry mechanism.
+- Global pipeline timeout.
+- Checkout and test stage timeouts.
+- PostgreSQL readiness timeout.
+- Concurrent build prevention.
+- Report generation after test failures.
+- Best-effort infrastructure cleanup.
+
+Retry behavior was verified using a simulated
+temporary checkout failure in Jenkins Replay.
+
+### Test Reliability
+
+- Centralized HTTP connection timeout: 5 seconds.
+- Centralized HTTP read timeout: 10 seconds.
+- Playwright API timeout: 15 seconds.
+- Selective retry logic for transient GET failures.
+- Explicit API response assertions.
+- API request context cleanup.
+- Database transaction rollback.
+
+## Known Limitations
+
+- Public demo applications and APIs are external
+  dependencies and may be temporarily unavailable.
+- Network conditions can affect test reliability.
+- Regression markers select a subset of collected tests.
+- JSONPlaceholder write operations are simulated.
+- Jenkins and GitHub Actions use different execution
+  environments and reporting configurations.
+
+## Project Status
+
+This is an educational QA automation portfolio project
+demonstrating practical test automation, framework
+architecture, CI integration, containerization,
+reporting and reliability engineering.
+
+Latest verified Jenkins regression result:
+
+```text
+API:         8 passed
+Selenium:    5 passed
+Database:    6 passed
+Playwright:  3 passed
+--------------------
+Total:      22 passed
+
+Build status: SUCCESS
+```
+
+## Author
+
+Alex
+
+[GitHub Profile](https://github.com/AlexMag-QA)
